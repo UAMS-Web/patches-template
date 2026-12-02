@@ -123,6 +123,22 @@ draft to it before filing. The PR still goes to the plugin repo; only the issue 
 
 ## The shared package
 
+### Starting a new package
+
+**A new `patches-*` repository starts from [`UAMS-Web/patches-template`](https://github.com/UAMS-Web/patches-template)**
+(a public template repository, default branch `main`), never from a copy of a sibling. The
+siblings drifted in license, topics, check workflow and wiki pages when each was assembled by
+hand. The steps, their order, who acts (Session or Human) and the sync's manifest entry are
+*Starting a patches repository* in the `patches-repository-lifecycle` skill, which owns the
+repository-level work; this skill does not restate them, so the two cannot disagree about what
+comes first. This skill owns what is inside the repository: the patch files, the filing chain and
+the watcher.
+
+**Where the watcher files differ, this skill's
+[`templates/`](templates/) wins.** The template repository holds copies of them for a new
+repository to start with, and the copy that a later change updates is the one in `templates/`
+here: bring the template repository's copy back to it rather than the other way round.
+
 ### The package
 
 ```text
@@ -201,6 +217,14 @@ the package releases without that patch and with its pin moved to that upstream 
 release, so inside the package the patch comes out in the same step the upstream package moves.
 The package repository is archived once the last patch retires; the consumer side of retirement
 (adopting the release, and removing the package) is in the `upstream-patch-lifecycle` skill.
+
+### Repository settings
+
+A `patches-*` repository is held to the `repository-settings` baseline without required status
+checks, because it runs none of the jobs that report them (`UAMS-Web/uams-claude-skills#958`):
+squash only, update-branch, the default-branch rules, Dependabot security updates and projects on.
+The `repository-settings` skill's `--profile patches` applies it
+(`apply-repository-settings.mjs`) and checks it (`check-repository-settings.mjs`).
 
 ---
 
