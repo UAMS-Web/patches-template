@@ -1,5 +1,3 @@
-Written against <release>.
-
 - [A patch fails to apply](#a-patch-fails-to-apply)
 - [The patches are not applied in an application](#the-patches-are-not-applied-in-an-application)
 - [The patches are not found in a consumer with its own vendor directory](#the-patches-are-not-found-in-a-consumer-with-its-own-vendor-directory)

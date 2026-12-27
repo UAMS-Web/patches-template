@@ -8,7 +8,7 @@ Use this repository with **Use this template** on GitHub, then follow [Setting u
 
 1. Create `UAMS-Web/patches-<package>` from this template (public, `main` as the default branch) and set its description to `Patches UAMS-Web repositories apply to <vendor>/<package>`.
 2. In `composer.json`, replace `vendor/package` with the upstream package, set `require` to the exact upstream version every patch is written against, and set `name`, `description` and `support` to the new repository.
-3. Replace this README with the one under [Template README](#template-readme), and fill in `docs/wiki/` (every page carries a `Written against` line; set it to the release before each tag).
+3. Replace this README with the one under [Template README](#template-readme), and fill in `docs/wiki/` (the footer carries the one `Written against` line; set it to the release before each tag).
 4. Replace the "About this repository" section of `AGENTS.md`.
 5. Add the repository to the sync in `UAMS-Web/uams-claude-skills` (profiles `core` and `patches`) so the shared rules, skills and templates stay current. The files under `.claude/`, `.agents/` and `.cursor/` are copies written by that sync and are not edited here.
 6. Apply the repository settings baseline with the `repository-settings` skill, and open the filing chain for each patch with the `patch-package` skill.
