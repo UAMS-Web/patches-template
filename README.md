@@ -14,7 +14,7 @@ Use this repository with **Use this template** on GitHub, then follow [Setting u
 6. Apply the repository settings baseline with the `repository-settings` skill, and open the filing chain for each patch with the `patch-package` skill.
 7. Add one row file per upstream signal to `.github/upstream-watches/` when a patch reaches its upstream report or pull request.
 
-Not set by this template: a Packagist entry, a tag, or a release. The first release is cut after the first patch merges.
+Not set by this template: a Packagist entry, a tag, or a release. The first release is cut after the first patch merges, and the repository is submitted to Packagist by then: the README below tells a consumer to install from there.
 
 ## Template README
 
@@ -31,11 +31,7 @@ The [wiki](https://github.com/UAMS-Web/<repository>/wiki) holds the reference fo
 
 ## Install
 
-This package is read from GitHub with a `vcs` repository, not from Packagist. The consumer's root `composer.json` lists it (Composer reads `repositories` only from the root project):
-
-    "repositories": [
-      { "type": "vcs", "url": "https://github.com/UAMS-Web/<repository>.git" }
-    ]
+This package is on [Packagist](https://packagist.org/packages/uams-web/<repository>), so a consumer needs no `repositories` entry for it.
 
 An application requires it in `require` (the plugin applies a dependency's patches only from `packages` in `composer.lock`):
 
